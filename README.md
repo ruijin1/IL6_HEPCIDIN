@@ -1,8 +1,8 @@
-# Analysis code: Culture-proven neonatal infection, total bilirubin and an erythrocyte signature
+# Analysis code: Total serum bilirubin is lower in culture-proven neonatal bloodstream infection
 
 Code accompanying the manuscript:
 
-> **Culture-proven neonatal infection: lower total bilirubin and an erythrocyte signature confined to definite pathogens**
+> **Total serum bilirubin is lower in culture-proven neonatal bloodstream infection: a routinely reported analyte that does not exclude infection**
 > Rui Jin, Yaozhi Qi, Xingyu Zhang, Shouhong Yang, Yang Ren and Yan Gao
 
 This repository holds 68 files: 59 analysis Python scripts, 7 analysis R scripts, and 2 utility
