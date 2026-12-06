@@ -5,14 +5,15 @@ Code accompanying the manuscript:
 > **Total serum bilirubin is lower in culture-proven neonatal bloodstream infection: a routinely reported analyte that does not exclude infection**
 > Rui Jin, Yaozhi Qi, Xingyu Zhang, Shouhong Yang, Yang Ren and Yan Gao
 
-This repository holds 69 files: 59 analysis Python scripts, 8 analysis R scripts, and 2 utility
-scripts (`md2docx_generic.py`, `run_abf2.R`). The clinical analyses (two neonatal cohorts,
-MIMIC-IV v1.0 and MIMIC-III v1.4) and the hepatocyte transcriptome analyses (GEO) reproduce every
-number, table and figure reported in the current manuscript, including the phototherapy mediation
-decomposition added on 24 November 2026, the MIMIC-IV within-subject replication added on
-25 November 2026, and the antimicrobial-exposure analysis (Table S9) and fully adjusted
-prematurity model (Table S10) added on 5 December 2026. All five manuscript figures are drawn by
-`05_Figures_Docs/20261205_figures_cca.R`.
+This repository holds 69 scripts: 59 analysis Python scripts, 8 analysis R scripts, and 2 utility
+scripts (`md2docx_generic.py`, `run_abf2.R`); with the plotting-input CSVs and documentation the
+archive contains 90 files. The clinical analyses (two neonatal cohorts, MIMIC-IV v1.0 and MIMIC-III
+v1.4) and the hepatocyte transcriptome analyses (GEO) reproduce every number, table and figure
+reported in the current manuscript, including the MIMIC-IV within-subject replication added on 25
+November 2026 and the antimicrobial-exposure analysis (Table S9) and fully adjusted prematurity
+model (Table S10) added on 5 December 2026. The phototherapy mediation decomposition added on 24
+November 2026 is retained in the archive for audit but is not reported in the manuscript. All five
+manuscript figures are drawn by `05_Figures_Docs/20261205_figures_cca.R`.
 
 **Scope note (24 November 2026).** The manuscript accompanied by this repository now reports the two
 clinical cohorts and the hepatocyte transcriptomes only. The Mendelian randomisation and
@@ -30,11 +31,11 @@ in the manuscript to the script and result file that produces it.
 
 | Folder | Scripts | Scope |
 |---|---|---|
-| `01_MR_Genetics` | 17 Python | IL6R cis-pQTL and HAMP instruments; MR on neonatal jaundice, bilirubin and erythrocyte indices; substitute sensitivity analyses for the correlated four-SNP instrument set (single-instrument Wald ratios, leave-one-instrument-out, weighted median, MR-Egger, LD sensitivity; Table S7); IL6R fine-mapping and credible set; instrument independence checks; FinnGen R12 retrieval |
+| `01_MR_Genetics` | 17 Python | IL6R cis-pQTL and HAMP instruments; MR on neonatal jaundice, bilirubin and erythrocyte indices; substitute sensitivity analyses for the correlated four-SNP instrument set (single-instrument Wald ratios, leave-one-instrument-out, weighted median, MR-Egger, LD sensitivity; Table S13); IL6R fine-mapping and credible set; instrument independence checks; FinnGen R12 retrieval |
 | `02_Colocalization` | 5 Python, 5 R | Regional data and LD matrices; `coloc.abf` with allele harmonisation and dual windows; SuSiE-based colocalisation |
 | `03_Mechanism_GEO` | 14 Python | Search, download, verification and analysis of the human hepatocyte transcriptomic series, including circadian and replication analyses |
-| `04_Clinical_MIMIC` | 22 Python | Cohort construction from the local MIMIC databases; bilirubin and phototherapy models; erythrocyte-index models with transfusion adjustment; transfusion adjustment for the within-subject bilirubin outcome; APR-DRG severity-of-illness sensitivity analysis; **phototherapy mediation decomposition (7.2% of the association; 1.6% change when phototherapy periods are excluded)**; **within-subject (48 h before / 72 h after) replication of the paired design in MIMIC-IV (1,582 pairs, 148 positive; -0.42 mg/dL, 95% CI -0.74 to -0.09)**; **antimicrobial exposure as an alternative explanation in both cohorts (Table S9) with a four-window sensitivity analysis**; **fully adjusted prematurity model (Table S10; -0.3098 log units, -26.6%, 95% CI -0.401 to -0.219)**; manuscript tables |
-| `05_Figures_Docs` | 2 Python, 4 R, 10 CSV | Figure data preparation, the five manuscript figures (`20261205_figures_cca.R`), the plotting input data for Figures 2-5, and the Markdown-to-Word converter |
+| `04_Clinical_MIMIC` | 22 Python | Cohort construction from the local MIMIC databases; bilirubin and phototherapy models; erythrocyte-index models with transfusion adjustment; transfusion adjustment for the within-subject bilirubin outcome; APR-DRG severity-of-illness sensitivity analysis; phototherapy mediation decomposition (exploratory; 7.2% of the association, 1.6% change when phototherapy periods are excluded; **not reported in the manuscript**); **within-subject (48 h before / 72 h after) replication of the paired design in MIMIC-IV (1,582 pairs, 148 positive; -0.42 mg/dL, 95% CI -0.74 to -0.09)**; **antimicrobial exposure as an alternative explanation in both cohorts (Table S9) with a four-window sensitivity analysis**; **fully adjusted prematurity model (Table S10; -0.310 log units, unrounded -0.3098, -26.6%, 95% CI -0.401 to -0.219)**; manuscript tables |
+| `05_Figures_Docs` | 2 Python, 4 R, 10 CSV | Figure data preparation, the five manuscript figures (`20261205_figures_cca.R`), the plotting input data for Figures 2-4 (`fig5_hepatocyte_ascii.csv` draws Figure 4; the `fig4A_*` and `fig4B_*` CSVs are retained from an earlier version in which Figure 4 was a genetic forest plot and are not used by the current figure script), and the Markdown-to-Word converter |
 
 ### Superseded and exploratory scripts
 
@@ -83,7 +84,7 @@ before running. No credential in this repository grants access to any MIMIC data
 |---|---|
 | Python | 3.13 |
 | Python packages | numpy, pandas, scipy, statsmodels, psycopg2, python-docx, Pillow |
-| R | 4.4.3 |
+| R | 4.3.3 (clinical and figure scripts re-run and verified); 4.4.3 used while the genetic scripts were developed |
 | R packages | coloc 5.2.3, susieR 0.14.2, ggplot2, dplyr, patchwork, scales, tidyr |
 | Database | PostgreSQL 17, holding the MIMIC-III and MIMIC-IV schemas |
 
@@ -109,7 +110,7 @@ tables at those paths) before running. The input tables of the MR layer are them
 produced by the earlier scripts in `01_MR_Genetics` from public sources (FinnGen R12,
 OpenGWAS), so the run order above is not optional.
 `01_MR_Genetics/20261112_mr_sensitivity_substitutes.py` additionally honours the `MR_DIR`
-and `MR_OUT` environment variables, so the sensitivity analyses behind Table S7 can be
+and `MR_OUT` environment variables, so the sensitivity analyses behind Table S13 can be
 regenerated without editing the source.
 
 ## Two runtime pitfalls
@@ -146,7 +147,7 @@ the submitted PDFs gives **pixel-identical output for all five figures** (150 dp
 
 **Release 1.7.5 (MIMIC-IV erythrocyte replication).** The erythrocyte signature reported in
 MIMIC-III is now replicated cross-sectionally in the MIMIC-IV hospital module
-(`20261126_mimiciv_erythrocyte_crosssectional.py`, Table S8, Fig. 3c). In 1,132 admissions with a
+(`20261126_mimiciv_erythrocyte_crosssectional.py`, Table S8). In 1,132 admissions with a
 birth-weight band and an index on postnatal days 3–14, a definite pathogen was associated with lower
 MCV (−2.08 fL, p = 0.004) and MCH (−0.63 pg, p = 0.004), whereas CoNS-only cultures showed no
 difference (MCV +1.39 fL, p = 0.13; MCH +0.41 pg, p = 0.16) and RDW did not differ (p = 0.67). The
