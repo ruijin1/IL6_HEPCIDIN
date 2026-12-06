@@ -129,6 +129,17 @@ archived on Zenodo under the permanent DOI `10.5281/zenodo.23344837`, which alwa
 latest release and is also listed in `CITATION.cff`; the release corresponding to the manuscript is
 version 1.7.10.
 
+## Revision note (6 December 2026)
+
+**Release 1.7.11 (documentation only).** Aligns this archive's documentation with the submitted manuscript. The
+genetic sensitivity analyses are now referred to as Table S13 (manuscript Table S7 is the graded-evidence table); an
+outdated Fig. 3c reference is removed, because manuscript Figure 3 has panels a and b and the MIMIC-IV replication is
+reported in Table S8; the R version is recorded as 4.3.3 for the clinical and figure scripts, with 4.4.3 noted only for
+the genetic scripts; the phototherapy mediation decomposition is marked as exploratory and not reported in the
+manuscript; and the docstrings of `20261009_mimic_nicu_iron_transfusion_robust.py` and
+`20261024_erythrocyte_conscocci_negative_control.py` now give the post-1.7.3 estimates (MCV -4.20, MCH -1.44,
+Hct -1.97). No analysis code, estimate, table or figure content changed.
+
 ## Revision note (5 December 2026)
 
 **Release 1.7.10 (figure script).** Adds `05_Figures_Docs/20261205_figures_cca.R`, which draws all
