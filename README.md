@@ -131,7 +131,7 @@ version 1.7.10.
 
 ## Revision note (6 December 2026)
 
-**Release 1.7.11 (documentation only).** Aligns this archive's documentation with the submitted manuscript. The
+**Release 1.7.12 (documentation only; follows the v1.7.11 release).** Aligns this archive's documentation with the submitted manuscript. The
 genetic sensitivity analyses are now referred to as Table S13 (manuscript Table S7 is the graded-evidence table); an
 outdated Fig. 3c reference is removed, because manuscript Figure 3 has panels a and b and the MIMIC-IV replication is
 reported in Table S8; the R version is recorded as 4.3.3 for the clinical and figure scripts, with 4.4.3 noted only for
