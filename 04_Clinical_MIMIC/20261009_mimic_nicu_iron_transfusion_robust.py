@@ -3,7 +3,8 @@ r"""MIMIC-III NICU: infection x erythrocyte indices -- robustness check **exclud
 
 Why this step is mandatory:
   The main analysis (`20261009_mimic_nicu_iron_analysis.py`) found in the non-CoNS positive blood-culture group
-  **MCV -4.82 (p=0.0004), MCH -1.65 (p=0.0001), Hct -1.45 (p=0.027)**.
+  **MCV -4.20 (p=0.0016), MCH -1.44 (p=0.0005), Hct -1.97 (p=0.033)** under the unified pathogen rule
+  introduced in release 1.7.3 (the earlier rule gave -4.82, -1.65 and -1.45).
   But **transfusion** is the number-one confounder of MCV: adult donor blood MCV~=90 fL vs neonate~=104 fL,
   infected neonates are transfused more -> transfusion alone can produce a fall in MCV.
   Rough estimate: replacing ~40 mL of adult blood in a 2.5 kg neonate (~=16% of blood volume) can lower MCV by about **2 fL**, the same order as observed.

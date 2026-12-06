@@ -6,7 +6,8 @@ Cross-sectional design identical to 20261009_mimic_nicu_iron_analysis.py (Design
   mean of each index over postnatal days 3-14 per admission, adjusted for birth weight and mean postnatal age,
   OLS with HC3 robust standard errors.
 Exposure is three-level: no positive culture (reference) / CoNS-only positive / definite pathogen positive.
-The published definite-pathogen estimates (MCV -4.82, MCH -1.65) are reproduced first.
+The published definite-pathogen estimates under the unified pathogen rule (MCV -4.20, MCH -1.44)
+are reproduced first; the pre-1.7.3 rule gave -4.82 and -1.65.
 """
 import os, sys
 sys.stdout.reconfigure(encoding="utf-8")
